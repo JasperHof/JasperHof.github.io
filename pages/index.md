@@ -11,21 +11,19 @@ permalink: /
 
 ### 🚀 Why use LDAK-KVIK?
 
-LDAK-KVIK is designed to find as many associations as possible, while remaining computationally efficient. In Step 1, it constructs polygenic scores using a more realistic model of genetic architecture than existing mixed-model tools (for example, it allows the heritability contributed by each SNP to depend on its minor allele frequency). The more accurate these polygenic scores, the more associations LDAK-KVIK can detect in Step 2. Meanwhile, LDAK-KVIK reads the genotypes in small chunks, so its memory requirements remain low, even when analysing biobank-scale data.
+LDAK-KVIK allows the heritability contributed by each SNP to depend on its minor allele frequency. As a result, it constructs more accurate polygenic scores in Step 1 than existing mixed-model tools, and therefore finds more associations in Step 2.
 
-When we applied LDAK-KVIK to 40 quantitative traits from the UK Biobank (average sample size 349,000), it found 16% more independent, genome-wide significant loci than classical linear regression, and required less than 10 CPU hours and 5 Gb memory to analyse each trait.
+ - **Statistical power**: across 40 quantitative UK Biobank traits, LDAK-KVIK found 16% more independent significant loci than linear regression
+ - **Scalability**: each of these traits (average sample size 349,000) took less than 10 CPU hours and 5 Gb memory to analyse
+ - **Saddlepoint approximation**: avoids false positives when analysing rare diseases or [skewed traits](/docs/performance#skewed)
+ - **Handles structure**: robust to relatedness and population stratification
+ - **Gene-based testing**: uses the single-SNP results, adding less than 5% to the run time
 
-The figure below shows an example at the scale of the next generation of biobanks. We simulated a dataset matching the size of the directly genotyped data in [Our Future Health](https://ourfuturehealth.org.uk) (755,000 individuals and 659,000 SNPs), then generated ten quantitative traits. Relative to linear regression, LDAK-KVIK increased the average test statistic of causal SNPs by 38.9%, compared to 18.1% for REGENIE. LDAK-KVIK required 8 Gb memory, compared to 52 Gb for REGENIE, while run times were similar (on average 5.4 and 4.4 hours, respectively).
+The figure below shows results for simulated data matching the size of [Our Future Health](https://ourfuturehealth.org.uk) (755,000 individuals and 659,000 SNPs).
 
 <img class="zoomable" title="LDAK-KVIK vs REGENIE in Our Future Health-scale data" alt="Power, runtime and memory of LDAK-KVIK and REGENIE for 755,000 individuals and 659,000 SNPs" src="/assets/img/ofh_kvik_regenie.jpg" style="display: block; margin: 0 auto; width: 900px; max-width: 100%">
 
-In addition, LDAK-KVIK:
- - analyses both quantitative and binary traits, and uses a saddlepoint approximation to avoid false positives when analysing rare diseases or skewed traits (see [this example](/docs/performance#skewed))
- - tests whether the data contain relatedness or population structure, and if so, rescales the test statistics accordingly
- - can perform gene-based association analysis using the results from single-SNP analysis, which adds less than 5% to the run time
- - constructs state-of-the-art polygenic scores as part of Step 1
-
-We have used LDAK-KVIK to analyse 62 quantitative traits from the UK Biobank; the results are available on our [summary statistics](/summaries) page. Polygenic scores constructed from GWAS run with LDAK-KVIK are available on [GigaPRS](https://www.gigaprs.com/traits.html).
+Results from LDAK-KVIK for 62 UK Biobank traits are available on our [summary statistics](/summaries) page, and polygenic scores based on these are available on [GigaPRS](https://www.gigaprs.com/traits.html).
 
 To download LDAK, please visit our [downloads](/docs/downloads) page. Example code for LDAK-KVIK can be found on the [example code](/docs/example) page. An overview of the steps involved in the LDAK-KVIK algorithm is included on the [LDAK-KVIK steps](/docs/assoc/singlesnp) page.
 

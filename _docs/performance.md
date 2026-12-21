@@ -48,6 +48,8 @@ Many quantitative traits have skewed distributions (for example, many blood biom
 
 As an example, we analysed gamma-glutamyltransferase (GGT), a liver enzyme measured in blood, using 5,000 UK Biobank participants and 689,000 SNPs. Half of the participants have GGT below 26 U/L, but 1.6% have values above 150 U/L. Classical linear regression found 18 genome-wide significant SNPs, most of which had MAF below 1%, and the QQ plot shows clear inflation for SNPs with low MAF. When we instead used LDAK-KVIK with the SPA, only four SNPs were genome-wide significant, all located at GGT1 (the gene encoding GGT), and the QQ plot shows no sign of inflation.
 
+Note that using the SPA removes the need to transform the trait (for example, using a rank-based inverse normal transformation). Effect sizes are then estimated and tested on the original scale, whereas transforming the trait can reduce power when SNPs act on the original scale.
+
 <img class="zoomable" title="Analysing a skewed trait" alt="Manhattan and QQ plots for gamma-glutamyltransferase analysed using linear regression and using LDAK-KVIK with a saddlepoint approximation" src="/assets/img/ggt_skewed_spa.jpg" style="display: block; margin: 0 auto; width: 800px; max-width: 100%">
 
 LDAK-KVIK uses the SPA by default when analysing binary traits. To also use it when analysing a quantitative trait, add `--spa-test YES` to Step 2:
