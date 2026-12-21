@@ -11,9 +11,9 @@ permalink: /
 
 ### 🚀 Why use LDAK-KVIK?
 
-LDAK-KVIK allows the heritability contributed by each SNP to depend on its minor allele frequency. As a result, it constructs more accurate polygenic scores in Step 1 than existing mixed-model tools, and therefore finds more associations in Step 2.
+When applied to real traits, LDAK-KVIK has **the highest power** among the mixed-model tools we considered, including BOLT-LMM, REGENIE and fastGWA. This is because LDAK-KVIK allows the heritability contributed by each SNP to depend on its minor allele frequency, so it constructs more accurate polygenic scores in Step 1, and therefore finds more associations in Step 2.
 
- - **Statistical power**: across 40 quantitative UK Biobank traits, LDAK-KVIK found 16% more independent significant loci than linear regression
+ - **Statistical power**: across 40 quantitative UK Biobank traits, LDAK-KVIK found 16% more independent significant loci than linear regression, compared to 15% for BOLT-LMM and 11% for REGENIE
  - **Scalability**: each of these traits (average sample size 349,000) took less than 10 CPU hours and 5 Gb memory to analyse
  - **Saddlepoint approximation**: avoids false positives when analysing rare diseases or [skewed traits](/docs/performance#skewed)
  - **Handles structure**: robust to relatedness and population stratification
