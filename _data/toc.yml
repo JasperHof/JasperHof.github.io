@@ -67,5 +67,15 @@
     - title: "Analysing small sample sizes"
       url: "docs/recommendations#analysing-small-sample-sizes"
 
+- title: StratGWAS
+  url: "docs/stratgwas"
+  links:
+    - title: "Example: age at onset"
+      url: "docs/stratgwas#age"
+    - title: "Running StratGWAS with LDAK-KVIK"
+      url: "docs/stratgwas#running"
+    - title: "Considerations"
+      url: "docs/stratgwas#considerations"
+
 - title: LDAK webpage
   external_url: https://www.ldak.org

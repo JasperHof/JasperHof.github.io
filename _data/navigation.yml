@@ -6,5 +6,7 @@
   url: docs/technical
 - title: Performance
   url: docs/performance 
+- title: StratGWAS
+  url: docs/stratgwas
 #- title: UKB-RAP
 #  url: docs/ukbrap 
