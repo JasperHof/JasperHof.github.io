@@ -40,6 +40,21 @@ We applied the gene-based analysis of LDAK-KVIK (LDAK-KVIK-GBAT) to 40 quantitat
 
 For quantitative traits, LDAK-KVIK-GBAT found on average 18.4% more significant genes than LDAK-GBAT. For binary traits, the two methods found a similar number of significant genes, reflecting that the power gain from mixed-model association analysis is smaller for binary traits.
 
+<a id="skewed"></a>
+
+## Analysing skewed traits
+
+Many quantitative traits have skewed distributions (for example, many blood biomarkers). When such traits are analysed using classical linear regression, the test statistics of rare SNPs can be inflated, because the association of a rare SNP can be driven by a few individuals with extreme phenotypic values. To guard against this, LDAK-KVIK can compute p-values using a saddlepoint approximation (SPA).
+
+As an example, we analysed gamma-glutamyltransferase (GGT), a liver enzyme measured in blood, using 5,000 UK Biobank participants and 689,000 SNPs. Half of the participants have GGT below 26 U/L, but 1.6% have values above 150 U/L. Classical linear regression found 18 genome-wide significant SNPs, most of which had MAF below 1%, and the QQ plot shows clear inflation for SNPs with low MAF. When we instead used LDAK-KVIK with the SPA, only four SNPs were genome-wide significant, all located at GGT1 (the gene encoding GGT), and the QQ plot shows no sign of inflation.
+
+<img class="zoomable" title="Analysing a skewed trait" alt="Manhattan and QQ plots for gamma-glutamyltransferase analysed using linear regression and using LDAK-KVIK with a saddlepoint approximation" src="/assets/img/ggt_skewed_spa.jpg" style="display: block; margin: 0 auto; width: 800px; max-width: 100%">
+
+LDAK-KVIK uses the SPA by default when analysing binary traits. To also use it when analysing a quantitative trait, add `--spa-test YES` to Step 2:
+```
+./{{ site.ldak_linux }} --kvik-step2 kvik --bfile data --pheno phenofile --covar covfile --spa-test YES
+```
+
 <a id="sim"></a>
 
 ## Simulation study
