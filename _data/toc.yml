@@ -70,10 +70,10 @@
 - title: StratGWAS
   url: "docs/stratgwas"
   links:
+    - title: "Running with LDAK-KVIK"
+      url: "docs/stratgwas#running"
     - title: "Example: age at onset"
       url: "docs/stratgwas#age"
-    - title: "Running StratGWAS with LDAK-KVIK"
-      url: "docs/stratgwas#running"
     - title: "Considerations"
       url: "docs/stratgwas#considerations"
 
