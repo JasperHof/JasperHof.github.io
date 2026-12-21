@@ -15,8 +15,8 @@
 # in the templates via {{ site.myvariable }}.
 
 title: LDAK-KVIK
-email: Jasper.Hof@radboudumc.nl
-author: Dinosaur Avocado
+email: jasper.hof@qgg.au.dk
+author: Jasper Hof
 description: > # this means to ignore newlines until "baseurl:"
   LDAK-KVIK: fast and powerful mixed-model association analysis for GWAS of quantitative and binary traits
 
@@ -80,6 +80,11 @@ color: "#30638e"
 
 # Build settings
 markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+tagline: Fast and powerful mixed-model GWAS
 
 # If you add tags to pages, define this variable to link them to some external search
 # If you want to link to tags locally on the site, leave this commented out

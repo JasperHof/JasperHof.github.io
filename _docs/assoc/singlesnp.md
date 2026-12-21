@@ -1,6 +1,6 @@
 ---
 title: Single-SNP analysis
-description: Single-SNP analysis
+description: How LDAK-KVIK runs mixed-model GWAS in three steps: a LOCO elastic-net PRS, single-SNP tests with the PRS as offset, and gene-based tests.
 ---
 <script type="text/javascript" async
   src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
