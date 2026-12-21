@@ -9,7 +9,7 @@ If you also run the gene-based analysis (step 3), please additionally cite:
 <details>
 <summary>BibTeX</summary>
 <pre>
-@article{hof2025ldakkvik,
+{% raw %}@article{hof2025ldakkvik,
   title   = {{LDAK-KVIK} performs fast and powerful mixed-model association analysis of quantitative and binary phenotypes},
   author  = {Hof, Jasper P. and Speed, Doug},
   journal = {Nature Genetics},
@@ -18,5 +18,5 @@ If you also run the gene-based analysis (step 3), please additionally cite:
   year    = {2025},
   doi     = {10.1038/s41588-025-02286-z}
 }
-</pre>
+{% endraw %}</pre>
 </details>
