@@ -1,7 +1,7 @@
 ---
 layout: page
 title: LDAK-KVIK
-description: LDAK-KVIK is fast and powerful mixed-model association analysis (GWAS) for quantitative and binary traits, scaling to biobanks with low memory.
+description: "LDAK-KVIK is fast and powerful mixed-model association analysis (GWAS) for quantitative and binary traits, scaling to biobanks with low memory."
 permalink: /
 ---
 

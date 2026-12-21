@@ -1,6 +1,6 @@
 ---
 title: LDAK-KVIK options
-description: Command-line options for each of the three LDAK-KVIK steps: elastic-net PRS, single-SNP association and gene-based analysis.
+description: "Command-line options for each of the three LDAK-KVIK steps: elastic-net PRS, single-SNP association and gene-based analysis."
 ---
 <script type="text/javascript" async
   src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">

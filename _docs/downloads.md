@@ -1,6 +1,6 @@
 ---
 title: Download LDAK-KVIK
-description: Download LDAK-KVIK (part of the LDAK software) for Linux or Mac, use the Docker image, or compile from source.
+description: "Download LDAK-KVIK (part of the LDAK software) for Linux or Mac, use the Docker image, or compile from source."
 ---
 
 # Download LDAK
