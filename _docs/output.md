@@ -27,17 +27,17 @@ The second step of LDAK-KVIK performs single-SNP analysis using the PRS from Ste
 The files `kvik.step2.pvalues` and `kvik.step2.summaries` contain the P values and Z-scores for each SNP, and `kvik.step2.assoc` contains the complete summary statistics. An example header of `kvik.step2.assoc` is:
 
 ```
-Chromosome Predictor Basepair A1 A2 Wald_Stat Wald_P Effect SD A1_mean MAF SPA_Status
-1 SNP1 10000 A C -0.4717 6.3715e-01 -6.9038e-03 1.4636e-02 0.241400 0.120700 NOT_USED
-1 SNP2 20000 A C 0.0488 9.6105e-01 4.7483e-04 9.7227e-03 0.843100 0.421550 NOT_USED
-1 SNP3 30000 A C 1.0593 2.8945e-01 1.0828e-02 1.0222e-02 0.636000 0.318000 NOT_USED
-1 SNP4 40000 A C 0.4545 6.4948e-01 5.0009e-03 1.1003e-02 0.502900 0.251450 NOT_USED
-1 SNP5 50000 A C -0.5006 6.1664e-01 -5.5770e-03 1.1140e-02 0.475200 0.237600 NOT_USED
+Chromosome Predictor Basepair A1 A2 Wald_Stat Wald_P Effect SE MAF CallRate MachR2 SPA_Status
+1 SNP1 10000 A C 0.2631 7.9251e-01 3.7493e-03 1.4253e-02 0.225950 1.0000 NA NOT_USED
+1 SNP2 20000 A C -0.2199 8.2593e-01 -6.5301e-03 2.9692e-02 0.040850 1.0000 NA NOT_USED
+1 SNP3 30000 A C 2.0379 4.1556e-02 2.4203e-02 1.1876e-02 0.455950 1.0000 NA NOT_USED
+1 SNP4 40000 A C 0.9688 3.3263e-01 3.1741e-02 3.2763e-02 0.033800 1.0000 NA NOT_USED
+1 SNP5 50000 A C -0.1029 9.1805e-01 -1.2868e-03 1.2507e-02 0.331150 1.0000 NA NOT_USED
 ...
 ```
-The regression coefficients and standard errors are respectively given in the `Effect` and `SD` columns. `Wald_Stat` contains the Z-scores, and `Wald_P` contains the associated P values. `SPA_Status` indicates whether the [saddlepoint approximation](/docs/assoc/spa) has been applied.
+The regression coefficients and standard errors are respectively given in the `Effect` and `SE` columns (when analysing a binary trait, these columns are instead named `Approx_Log_OR` and `Approx_SE`). `Wald_Stat` contains the Z-scores, and `Wald_P` contains the associated P values. The columns `MAF`, `CallRate` and `MachR2` report the minor allele frequency, call rate and imputation information score of each SNP (the latter is `NA` when analysing hard-coded genotypes). `SPA_Status` indicates whether the [saddlepoint approximation](/docs/assoc/spa) has been applied (by default, it is only applied to SNPs with P < 0.05 from the standard test).
 
-Please note that `A1` indicates the effect allele; the frequency of the effect allele is specified in the `A1_mean` column in the `.summaries` file.
+Please note that `A1` indicates the effect allele; the frequency of the effect allele is specified in the `A1Freq` column of `kvik.step2.summaries`.
 
 <a id="step-3"></a>
 
@@ -45,7 +45,7 @@ Please note that `A1` indicates the effect allele; the frequency of the effect a
 
 The third step of LDAK-KVIK generates results from gene-based association analysis. The summary statistics are saved in `kvik.step3.remls.all`, for example:
 ```
-Gene_Name Gene_Chr Gene_Start Gene_End Length Heritability SD Null_Likelihood Alt_Likelihood LRT_Stat LRT_P_Raw LRT_P_Perm
+Gene_Name Gene_Chr Gene_Start Gene_End Length Heritability SE Null_Likelihood Alt_Likelihood LRT_Stat LRT_P_Raw LRT_P_Perm
 OR4F5 1 69091 70008 1 0.000075 0.000210 -19830.5503 -19830.3884 0.3239 2.8465e-01 1.7152e-01
 LOC100996442 1 142447 174392 3 0.000001 NA -19830.5503 -19830.5503 0.0000 7.5000e-01 6.8280e-01
 SAMD11 1 859993 879961 2 0.000001 NA -19830.5503 -19830.5503 0.0000 7.5000e-01 6.8280e-01

@@ -28,10 +28,10 @@ Default parameters in LDAK-KVIK can be modified by adding options to the command
 | `--mpheno` | Specifies the phenotype number to analyse (e.g., `--mpheno 2` to analyse the second phenotype in the phenotype file). When using `--mpheno ALL`, all phenotypes are analysed |
 | `--num-pedigree-predictors`    |  The number of SNPs used when testing for structure (default: 512)   |
 | `--check-pedigree NO`   |  Indicates that there will be no check for structure. In this case, it is assumed that there is structure    |
-| `--num-MCMC`   | Number of random vectors used to compute the heritability estimate in randomized Haseman-Elston regression (default: ten if $$n$$ < 40000, three if $$n$$ > 40000)     |
-| `--num-divide`   | Number of partitions used to compute the heritability estimate in randomized Haseman-Elston regression (default: 40)    |
+| `--num-random-vectors`   | Number of random vectors used to compute the heritability estimate in randomized Haseman-Elston regression (default: ten if $$n$$ < 40000, three if $$n$$ > 40000)     |
+| `--num-divides`   | Number of partitions used to compute the heritability estimate in randomized Haseman-Elston regression (default: 20)    |
 | `--num-scans`   | Number of scans performed by the Variational Bayes algorithm to construct PRS   |
-| `--cv-proportion`   | Proportion of individuals used to determine elastic net hyperparameters   |
+| `--cv-proportion`   | Proportion of individuals used as test samples when determining elastic net hyperparameters (default: 0.1)   |
 | `--tolerance`   | This number is multiplied by $$n$$, and specifies the threshold for convergence for the likelihood in the Variational Bayes algorithm (default: $$10^{-6}$$)   |
 | `--num-calibration-predictors`   | Number of SNPs used to compute the Grammar-Gamma scaling factor (default: 20)  |
 

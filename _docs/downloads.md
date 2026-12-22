@@ -25,7 +25,7 @@ For Linux, open a terminal window (e.g., go to Applications / System Tools / Ter
 ```
 wget https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_linux }}
 ``` 
-For MAC, open a terminal window (go to Finder / Applications / Utilities), then install the Mac executable of LDAK using the command line:
+For Mac, open a terminal window (go to Finder / Applications / Utilities), then install the Mac executable of LDAK using the command line:
 ```
 curl -L -o {{ site.ldak_mac }} https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_mac }}
 ```
@@ -42,7 +42,7 @@ Note that it might be necessary to grant permission to run the file using `chmod
  
  Note that if your computer tells you that you do not have permission to run the file, then first run `chmod a+x {{ site.ldak_linux }}`
 
-### 2b. Download the MAC executable
+### 2b. Download the Mac executable
 
 - Download the Mac executable file from [GitHub](https://github.com/dougspeed/LDAK) (https://github.com/dougspeed/LDAK/blob/main/{{ site.ldak_mac }}). The file can be downloaded using the hotkey `ctrl+shift+s`, or by selecting 'download' in the three-dotted box.
 
@@ -90,7 +90,7 @@ This can be followed with a list of arguments (e.g., `--bfile geno --calc-stats 
 
 ### 5a. Compile LDAK from source code (Linux)
 
-Should you wish to compile a Linux version yourself, please download and extract the file `Source_Code.zip` from [GitHub](https://github.com/dougspeed/LDAK), then from inside the `Source_Code` folder run a command similar to
+Should you wish to compile a Linux version yourself, please download the `Source_Code` folder from [GitHub](https://github.com/dougspeed/LDAK), then from inside this folder run a command similar to
 
 ```
 gcc -O3 -o ldak6.3 ldak_nomkl.c libqsopt.linux.a -lblas -llapack -lm -lz -fopenmp -lzstd
@@ -101,7 +101,7 @@ The exact command will depend on which libraries you have installed. Sometimes i
 
 ### 5b. Compile LDAK from source code (Mac)
 
-Should you wish to compile a Mac version yourself, please download and extract the file `Source_Code.zip` from [GitHub](https://github.com/dougspeed/LDAK), then from inside the `Source_Code` folder run one of the following commands (the second compiles a slightly reduced version of LDAK, which is unable to compute LDAK weightings)
+Should you wish to compile a Mac version yourself, please download the `Source_Code` folder from [GitHub](https://github.com/dougspeed/LDAK), then from inside this folder run one of the following commands (the second compiles a slightly reduced version of LDAK, which is unable to compute LDAK weightings)
 
 ```
 gcc -O3 -o ldak6.3 ldak_nomkl.c libqsopt.mac.a -lblas -llapack -lm -lz -lzstd

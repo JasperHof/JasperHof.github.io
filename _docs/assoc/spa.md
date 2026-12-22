@@ -12,3 +12,7 @@ The SPA is included in LDAK by default when running `--logistic`, or when runnin
 ./{{ site.ldak_linux }} --logistic out --bfile data --pheno phenofile --covar covfile
 ``` 
 The SPA can be turned off by adding `--spa-test NO`, in which case LDAK uses classical logistic regression.
+
+By default, the SPA is only applied to SNPs with P < 0.05 from the standard test (this threshold can be changed using `--spa-threshold`).
+
+The SPA can also be used when analysing quantitative traits, by adding `--spa-test YES` to Step 2. This is useful when the trait has a skewed distribution (see [this example](/docs/performance#skewed)).

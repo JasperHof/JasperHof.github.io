@@ -1,5 +1,5 @@
 ---
-title: Single-SNP analysis
+title: LDAK-KVIK steps
 description: "How LDAK-KVIK runs mixed-model GWAS in three steps: a LOCO elastic-net PRS, single-SNP tests with the PRS as offset, and gene-based tests."
 ---
 <script type="text/javascript" async
@@ -23,7 +23,7 @@ An example run of LDAK-KVIK is as follows:
 ./{{ site.ldak_linux }} --kvik-step3 kvik --bfile data --genefile genefile --max-threads 2
 ```
 
-An overview of the LDAK-KVIK algorithm is included in the [technical details](/docs/technical). Here, we describe the command lines and the main input options. A more extensive list of input options is included on the [data format](/docs/input) page. 
+An overview of the LDAK-KVIK algorithm is included in the [technical details](/docs/technical). Here, we describe the command lines and the main input options. A complete list of options is included on the [LDAK-KVIK options](/docs/options) page, while the input files are described on the [data format](/docs/input) page. 
 
 ---
 
@@ -72,7 +72,7 @@ The main input options are as follows:
 
 
 
-When analysing binary traits, the user should add `--binary YES` to the command. All operations in Step 1 will then be based on weighted linear regression, instead of linear regression. When analysing imputed data, it is not necessary to include all SNPs in Step 1 (see [Recommendations](/docs/recommendations/#analysing-imputed-data) for alternative options). A more extensive list of options can be found in [data format](/docs/input).
+When analysing binary traits, the user should add `--binary YES` to the command. All operations in Step 1 will then be based on weighted linear regression, instead of linear regression. When analysing imputed data, it is not necessary to include all SNPs in Step 1 (see [Recommendations](/docs/recommendations/#analysing-imputed-data) for alternative options). A complete list of options can be found on the [LDAK-KVIK options](/docs/options#step-1) page.
 
 ---
 
