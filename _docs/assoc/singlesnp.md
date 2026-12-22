@@ -72,7 +72,7 @@ The main input options are as follows:
 
 
 
-When analysing binary traits, the user should add `--binary YES` to the command. All operations in Step 1 will then be based on weighted linear regression, instead of linear regression. When analysing imputed data, it is not necessary to include all SNPs in Step 1 (see [Recommendations](/docs/recommendations/#analysing-imputed-data) for alternative options). A complete list of options can be found on the [LDAK-KVIK options](/docs/options#step-1) page.
+When analysing binary traits, the user should add `--binary YES` to the command. All operations in Step 1 will then be based on weighted linear regression, instead of linear regression. When analysing imputed data, it is not necessary to include all SNPs in Step 1 (see [Recommendations](/docs/recommendations#analysing-imputed-data) for alternative options). A complete list of options can be found on the [LDAK-KVIK options](/docs/options#step-1) page.
 
 ---
 
