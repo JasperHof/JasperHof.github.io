@@ -9,10 +9,6 @@ For first time users, **please note** that it might be helpful to sign up for th
 
 <!--{% include mail_form.html %}-->
 
-### How to cite
-
-{% include cite.md %}
-
 --- 
 
 LDAK-KVIK is included in **LDAK**, a command-line software, that can be run on either Linux or a Mac. We strongly recommend the Linux version, as it will often be much faster than the Mac version, and it is the most regularly updated (the Mac executable, conda version, Docker image and source code tend to be a few months behind). Note that LDAK does not run on Windows, so we suggest using a Linux server (for example, you can use putty to ssh into your local computer cluster). 
@@ -139,3 +135,8 @@ unzip ldak6.beta_.zip
 ```
 -->
 
+--- 
+
+### How to cite
+
+{% include cite.md %}

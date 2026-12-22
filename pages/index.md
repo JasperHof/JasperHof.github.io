@@ -29,25 +29,69 @@ To download LDAK, please visit our [downloads](/docs/downloads) page. Example co
 
 Stay updated with the latest developments regarding LDAK software by signing up for the [LDAK mailing list](https://dougspeed.com/downloads/).
 
-### 🔧 Example code
+### 🔧 Quick start
 
-**LDAK-KVIK** is run in three steps:
+The following commands download LDAK, simulate a small dataset (10,000 individuals and 50,000 SNPs), then run LDAK-KVIK. In total, they take about one minute.
 
-1. Compute polygenic risk scores (PRS) using an elastic net model
-2. Run single-SNP association analysis using PRS as an offset
-3. Conduct gene-based analysis using summary statistics
-
-Example command lines are:
+<div class="os-tabs">
+<div class="os-tabs__nav" role="tablist">
+<button type="button" class="os-tabs__btn is-active" role="tab" data-os="linux">Linux</button>
+<button type="button" class="os-tabs__btn" role="tab" data-os="mac">Mac</button>
+</div>
+<div class="os-tabs__panel is-active" data-os="linux" data-label="Linux" markdown="1">
 
 ```
-./{{ site.ldak_linux }} --kvik-step1 kvik --bfile data --pheno phenofile --covar covfile --max-threads 4
-./{{ site.ldak_linux }} --kvik-step2 kvik --bfile data --pheno phenofile --covar covfile --max-threads 4
-./{{ site.ldak_linux }} --kvik-step3 kvik --bfile data --genefile genefile --max-threads 4
+wget https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_linux }}
+chmod a+x {{ site.ldak_linux }}
+./{{ site.ldak_linux }} --make-snps data --num-samples 10000 --num-snps 50000
+./{{ site.ldak_linux }} --make-phenos pheno --bfile data --power -0.25 --her 0.5 \
+  --num-phenos 1 --num-causals 1000
+./{{ site.ldak_linux }} --kvik-step1 kvik --bfile data --pheno pheno.pheno --covar data.covar
+./{{ site.ldak_linux }} --kvik-step2 kvik --bfile data --pheno pheno.pheno --covar data.covar
 ```
 
-The main output files are:
- -  `kvik.step2.assoc` (results from single-SNP association analysis)
- -  `kvik.step3.remls.all` (results from gene-based association analysis)
+</div>
+<div class="os-tabs__panel" data-os="mac" data-label="Mac" markdown="1">
+
+```
+curl -L -o {{ site.ldak_mac }} https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_mac }}
+chmod a+x {{ site.ldak_mac }}
+./{{ site.ldak_mac }} --make-snps data --num-samples 10000 --num-snps 50000
+./{{ site.ldak_mac }} --make-phenos pheno --bfile data --power -0.25 --her 0.5 \
+  --num-phenos 1 --num-causals 1000
+./{{ site.ldak_mac }} --kvik-step1 kvik --bfile data --pheno pheno.pheno --covar data.covar
+./{{ site.ldak_mac }} --kvik-step2 kvik --bfile data --pheno pheno.pheno --covar data.covar
+```
+
+</div>
+</div>
+
+Step 1 computes polygenic scores using an elastic net model, then Step 2 performs single-SNP association analysis, using the polygenic scores as offsets. The results are saved in `kvik.step2.assoc` (see [LDAK-KVIK output](/docs/output)).
+
+To compare LDAK-KVIK with classical linear regression, run the following commands (the last two count the number of genome-wide significant SNPs from each method). For this dataset, LDAK-KVIK typically finds about twice as many significant SNPs as linear regression (the exact numbers vary, because the data are simulated at random).
+
+<div class="os-tabs">
+<div class="os-tabs__panel is-active" data-os="linux" data-label="Linux" markdown="1">
+
+```
+./{{ site.ldak_linux }} --linear linear --bfile data --pheno pheno.pheno --covar data.covar
+awk 'NR>1 && $7<5e-8' kvik.step2.assoc | wc -l
+awk 'NR>1 && $7<5e-8' linear.assoc | wc -l
+```
+
+</div>
+<div class="os-tabs__panel" data-os="mac" data-label="Mac" markdown="1">
+
+```
+./{{ site.ldak_mac }} --linear linear --bfile data --pheno pheno.pheno --covar data.covar
+awk 'NR>1 && $7<5e-8' kvik.step2.assoc | wc -l
+awk 'NR>1 && $7<5e-8' linear.assoc | wc -l
+```
+
+</div>
+</div>
+
+To analyse your own data, replace `data`, `pheno.pheno` and `data.covar` with your own files (see [Data format](/docs/input)); if the trait is binary, add `--binary YES` to Step 1. To reduce the run time, add `--max-threads 4` to use four threads (see [Recommendations](/docs/recommendations#parallelisation)). To also perform gene-based association analysis, run [Step 3](/docs/assoc/gene).
 
 ### 💻 Getting started
 

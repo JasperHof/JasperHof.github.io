@@ -1,0 +1,111 @@
+/* Additions for www.ldak-kvik.com: copy buttons on code blocks, Linux / Mac tabs */
+
+/* ---- Copy button ---- */
+.code-wrap {
+  position: relative;
+}
+.code-copy {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #495057;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s, border-color 0.15s;
+}
+.code-copy svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+.code-wrap:hover .code-copy,
+.code-copy:focus,
+.code-copy.is-copied {
+  opacity: 1;
+}
+.code-copy:hover,
+.code-copy:focus {
+  color: #30638e;
+  border-color: #30638e;
+  outline: none;
+}
+.code-copy.is-copied {
+  color: #2e7d32;
+  border-color: #2e7d32;
+}
+/* Touch screens have no hover, so always show the button, on its own line above the code */
+@media (hover: none) {
+  .code-wrap {
+    padding-top: 30px;
+  }
+  .code-copy {
+    opacity: 1;
+    top: 0;
+    right: 0;
+  }
+}
+@media print {
+  .code-copy {
+    display: none;
+  }
+}
+
+/* ---- Linux / Mac tabs ---- */
+.os-tabs {
+  margin-bottom: 1rem;
+}
+.os-tabs__nav {
+  display: none;
+  border-bottom: 1px solid #dee2e6;
+}
+.os-tabs.is-ready .os-tabs__nav {
+  display: flex;
+}
+.os-tabs__btn {
+  padding: 6px 16px;
+  margin-bottom: -1px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #495057;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+.os-tabs__btn:hover,
+.os-tabs__btn:focus {
+  color: #30638e;
+  outline: none;
+}
+.os-tabs__btn.is-active {
+  color: #30638e;
+  font-weight: bold;
+  border-bottom-color: #30638e;
+}
+.os-tabs.is-ready .os-tabs__panel {
+  display: none;
+}
+.os-tabs.is-ready .os-tabs__panel.is-active {
+  display: block;
+}
+.os-tabs__panel .highlight {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+/* Without JavaScript, both panels are shown, each with its label */
+.os-tabs:not(.is-ready) .os-tabs__panel::before {
+  content: attr(data-label);
+  display: block;
+  font-weight: bold;
+  margin: 0.5rem 0 0.25rem 0;
+}
