@@ -63,4 +63,5 @@ Please note that several arguments must match those used in Step 1 (i.e., you mu
 |`--bgen`   | Name of the .bgen file to be analysed      |
 |`--sample`   | Name of the .sample file corresponding to the .bgen file      |
 |`--genefile`   | Name of the gene annotation file. Instructions for downloading this can be found on the [input](input) page       |
+| `--mpheno ALL` | Must be added if `--mpheno ALL` was used in Steps 1 and 2 |
 | `--max-threads` | Number of threads (used for parallel computing) |

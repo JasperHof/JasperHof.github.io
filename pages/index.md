@@ -25,7 +25,7 @@ The figure below shows results for simulated data matching the size of [Our Futu
 
 Results from LDAK-KVIK for 62 UK Biobank traits are available on our [summary statistics](/summaries) page, and polygenic scores based on these are available on [GigaPRS](https://www.gigaprs.com/traits.html).
 
-To download LDAK, please visit our [downloads](/docs/downloads) page. Example code for LDAK-KVIK can be found on the [example code](/docs/example) page. An overview of the steps involved in the LDAK-KVIK algorithm is included on the [LDAK-KVIK steps](/docs/assoc/singlesnp) page.
+To download LDAK, please visit our [downloads](/docs/downloads) page.
 
 Stay updated with the latest developments regarding LDAK software by signing up for the [LDAK mailing list](https://dougspeed.com/downloads/).
 

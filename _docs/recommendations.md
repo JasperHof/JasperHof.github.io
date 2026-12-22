@@ -70,14 +70,7 @@ LDAK accepts genotype data of both `.bed` format (using flag `--bfile`) and `.bg
 
 ### Parallelisation
 
-When running LDAK-KVIK, the user has the option to specify the number of threads. This allows parts of the algorithm to run in parallel, reducing run time. For best performance, set `--max-threads` to the number of available threads.
-
-For example, if the user has 16 threads available, it is best to run LDAK-KVIK using the command:
-```
-./{{ site.ldak_linux }} --kvik-step1 kvik --bfile data --pheno phenofile --covar covfile --max-threads 16
-```
-
-However, please note that the performance improvement of LDAK-KVIK by using multiple threads is limited. When using cloud-based analyses such as the UKB-RAP, where additional costs are incurred when using more threads, we recommend using 4 or fewer threads.
+By default, LDAK uses one thread. Adding `--max-threads` allows parts of the algorithm to run in parallel, which reduces the run time, although the improvement from using more than four threads is limited. We therefore recommend using four threads, particularly for cloud-based analyses such as the UKB-RAP, where additional threads incur additional costs.
 
 ### Analysing multiple phenotypes
 
@@ -100,16 +93,12 @@ It is also possible to analyse all phenotypes simultaneously by adding `--mpheno
 ```
 The resulting summary statistics will be saved in `kvik.step2.pheno1.assoc`, `kvik.step2.pheno2.assoc`, etc.
 
-**Please note** that the gene-based analysis in step 3 cannot be run simultaneously for all phenotypes, and should be performed separately for each phenotype. For example, when analysing 10 phenotypes, this can be done using a for loop:
+Gene-based association analysis can also be performed for all phenotypes simultaneously, by adding `--mpheno ALL` to Step 3:
 
 ```
-for i in {1..10}; do
-  ./{{ site.ldak_linux }} --cut-genes kvik_gbat_${i} --bfile data --genefile RefSeq_GRCh38.txt --max-threads 4
-  ./{{ site.ldak_linux }} --calc-genes-reml kvik_gbat_${i} --bfile data --summary kvik.step2.pheno${i}.summaries --power -0.25 --max-threads 4 --allow-ambiguous YES
-  ./{{ site.ldak_linux }} --join-genes-reml kvik_gbat_${i}
-done
+./{{ site.ldak_linux }} --kvik-step3 kvik --bfile data --genefile genefile --mpheno ALL --max-threads 4
 ```
-The gene-based summary statistics are then saved in the files `kvik_gbat_${i}/remls.all`.
+The results are then saved in `kvik.step3.pheno1.remls.all`, `kvik.step3.pheno2.remls.all`, etc.
 
 ### Analysing small sample sizes
 
