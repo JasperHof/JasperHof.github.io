@@ -8,6 +8,7 @@
       </button>
   </form>  
   -->
+  <button class="menu-toggle d-md-none" type="button" aria-controls="td-section-nav" aria-expanded="false">&#9776;&nbsp; Menu</button>
   <nav class="collapse td-sidebar-nav pt-2 pl-4" id="td-section-nav">
     {% if site.version_params.versioning == true %}
       {% if site.data.toc-mapping contains currentpageversion %}
@@ -44,7 +45,7 @@
         {% endif %}
         
         <li class="td-sidebar-nav__section-title">
-          <a  href="{% if section.url %}{{ site.baseurl }}/{{ section.url | replace: 'docs', versionlink }}{% else %}{{ section.external_url }}{% endif %}" class="align-left pl-0 pr-2 active td-sidebar-link td-sidebar-link__section">{{ section.title }}</a>
+          {% if section.url or section.external_url %}<a  href="{% if section.url %}{{ site.baseurl }}/{{ section.url | replace: 'docs', versionlink }}{% else %}{{ section.external_url }}{% endif %}" class="align-left pl-0 pr-2 active td-sidebar-link td-sidebar-link__section">{{ section.title }}</a>{% else %}<span class="align-left pl-0 pr-2 active td-sidebar-link td-sidebar-link__section menu-heading">{{ section.title }}</span>{% endif %}
         </li>
         {% if section.links %}
           <ul>
@@ -74,7 +75,7 @@
                     </a>
                   </li>
                   {% if page.url contains fullentryurl or pageUrl == sectionUrl %}
-                    <ul>
+                    <ul class="d-xl-none">
                       <li class="collapse show" id="{{ child.title | slugify }}">
                         {% if entry.children %}
                           {% for child in entry.children %}

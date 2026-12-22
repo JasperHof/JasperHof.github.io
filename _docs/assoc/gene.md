@@ -2,9 +2,6 @@
 title: Gene-based testing
 description: Gene-based association analysis for genome-wide association studies
 ---
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
 
 # Gene-based association analysis
 

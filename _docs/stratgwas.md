@@ -22,7 +22,7 @@ gencov <- compute_gencov(strata, "data", nr_blocks = 1000, "strat")
 trans  <- transform(strata, gencov, "strat")
 ```
 
-The transformed phenotype is saved in `strat.transformed`, and can be analysed using LDAK-KVIK. Because controls are coded as 0, the transformed phenotype is often skewed, so we recommend using the saddlepoint approximation (see our [example of a skewed trait](/docs/performance#skewed)):
+The transformed phenotype is saved in `strat.transformed`, and can be analysed using LDAK-KVIK. Because controls are coded as 0, the transformed phenotype is often skewed, so we recommend using the saddlepoint approximation (see our [example of a skewed trait](/docs/assoc/spa#skewed)):
 
 ```
 ./{{ site.ldak_linux }} --kvik-step1 kvik --bfile data --pheno strat.transformed --covar covfile

@@ -2,3 +2,14 @@
 <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
 <script src="{{ site.baseurl }}/assets/js/main.js"></script>
 <script src="{{ site.baseurl }}/assets/js/code-tools.js"></script>
+{% if content contains '\(' or content contains '\[' %}<script src="{{ site.baseurl }}/assets/katex/katex.min.js"></script>
+<script src="{{ site.baseurl }}/assets/katex/auto-render.min.js"></script>
+<script>
+  renderMathInElement(document.querySelector('.td-content') || document.body, {
+    delimiters: [
+      { left: '\\[', right: '\\]', display: true },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    throwOnError: false
+  });
+</script>{% endif %}

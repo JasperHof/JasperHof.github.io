@@ -8,6 +8,8 @@ description: LDAK-KVIK results for 62 quantitative traits from the UK Biobank
 
 On this web page, we present the GWAS results of 62 quantitative traits from the UK Biobank using LDAK-KVIK. Polygenic scores constructed from GWAS run with LDAK-KVIK are also available on [GigaPRS](https://www.gigaprs.com/traits.html).
 
+For each trait, we report the UK Biobank field ID, the sample size, the estimated SNP heritability (`h2_SNP`), the number of genome-wide significant SNPs (`Num_Sig`), the number of independent significant loci (`Num_Clump`) and the accuracy of the polygenic score (`PRS_R2`). We also provide a Manhattan plot, the summary statistics from Step 2 of LDAK-KVIK, and the SNP effect sizes from Step 1, which can be used to construct polygenic scores.
+
 | Index | Name | Field_ID | Sample_Size | h2_SNP | Num_Sig | Num_Clump | PRS_R2 | Manhattan | Summary_Stats | PGS_Weights |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
 | 1 | Standing Height | 50 | 458079 | 0.668 | 386876 | 5256 | 0.417 | [Manhattan](https://genetics.ghpc.au.dk/doug/Manhattans/GWAS1.Standing_Height.manhattan.jpeg) | [Summary Stats](https://genetics.ghpc.au.dk/doug/SumStats/GWAS1.Standing_Height.assoc.gz) | [PGS Weights](https://genetics.ghpc.au.dk/doug/PRS/GWAS1.Standing_Height.effects.gz) |

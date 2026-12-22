@@ -2,9 +2,6 @@
 title: Performance
 description: "Power, type 1 error, run time and memory of LDAK-KVIK compared with REGENIE, BOLT-LMM, fastGWA and GCTA-LOCO in UK Biobank and simulations."
 ---
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
 
 # Performance of LDAK-KVIK
 

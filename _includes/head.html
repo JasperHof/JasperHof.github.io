@@ -40,23 +40,17 @@
 <link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/android-icon-144x144.png" sizes="144x144">
 <link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/android-icon-192x192.png"sizes="192x192">
 -->
-<link rel="shortcut icon" href="{{ site.baseurl }}/assets/favicons/logo.png" >
-<link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="180x180">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="16x16">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="32x32">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="36x36">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="48x48">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="72x72">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="96x196">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png" sizes="144x144">
-<link rel="icon" type="image/png" href="{{ site.baseurl }}/assets/favicons/logo.png"sizes="192x192">
+<link rel="icon" type="image/svg+xml" href="{{ site.baseurl }}/assets/favicons/dna.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ site.baseurl }}/assets/favicons/dna-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ site.baseurl }}/assets/favicons/dna-180.png">
 
 
 {% seo %}
 
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/main.css">
 <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/palette.css">
-<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom.css">
+{% if content contains '\(' or content contains '\[' %}<link rel="stylesheet" href="{{ site.baseurl }}/assets/katex/katex.min.css">
+{% endif %}<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/custom.css">
 <script
   src="{{ site.baseurl }}/assets/js/jquery-3.3.1/jquery-3.3.1.min.js"
   integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8= sha256-T+aPohYXbm0fRYDpJLr+zJ9RmYTswGsahAoIsNiMld4="

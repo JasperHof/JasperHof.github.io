@@ -5,31 +5,46 @@ description: "Download LDAK-KVIK (part of the LDAK software) for Linux or Mac, u
 
 # Download LDAK
 
-For first time users, **please note** that it might be helpful to sign up for the [LDAK mailing list](https://dougspeed.com/downloads/). This will only be used to inform about major updates to LDAK (which happens less than once a year). 
+LDAK-KVIK is included in **LDAK**, a command-line software that can be run on either Linux or a Mac. We strongly recommend the Linux version, as it will often be much faster than the Mac version, and it is the most regularly updated (the Mac executable, conda version, Docker image and source code tend to be a few months behind). Note that LDAK does not run on Windows, so we suggest using a Linux server (for example, you can use putty to ssh into your local computer cluster).
 
-<!--{% include mail_form.html %}-->
-
---- 
-
-LDAK-KVIK is included in **LDAK**, a command-line software, that can be run on either Linux or a Mac. We strongly recommend the Linux version, as it will often be much faster than the Mac version, and it is the most regularly updated (the Mac executable, conda version, Docker image and source code tend to be a few months behind). Note that LDAK does not run on Windows, so we suggest using a Linux server (for example, you can use putty to ssh into your local computer cluster). 
-
-The latest executables are always listed on the [LDAK GitHub page](https://github.com/dougspeed/LDAK). The Linux executable is named `ldak7.XX.linux`, where XX increases each time the executable is updated; at the time of writing, the latest version is `{{ site.ldak_linux }}`.
-
-There are **five** ways to obtain LDAK, which are listed below.
+There are **five** ways to obtain LDAK, which are listed below; we recommend the first.
 
 --- 
 
 ### 1. Download via command line
 
-For Linux, open a terminal window (e.g., go to Applications / System Tools / Terminal), then install the Linux executable of LDAK using the command line:
+Open a terminal window, then download the executable and give it permission to run:
+
+<div class="os-tabs">
+<div class="os-tabs__nav" role="tablist">
+<button type="button" class="os-tabs__btn is-active" role="tab" data-os="linux">Linux</button>
+<button type="button" class="os-tabs__btn" role="tab" data-os="mac">Mac</button>
+</div>
+<div class="os-tabs__panel is-active" data-os="linux" data-label="Linux" markdown="1">
+
 ```
 wget https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_linux }}
-``` 
-For Mac, open a terminal window (go to Finder / Applications / Utilities), then install the Mac executable of LDAK using the command line:
+chmod a+x {{ site.ldak_linux }}
+```
+
+</div>
+<div class="os-tabs__panel" data-os="mac" data-label="Mac" markdown="1">
+
 ```
 curl -L -o {{ site.ldak_mac }} https://github.com/dougspeed/LDAK/raw/main/{{ site.ldak_mac }}
+chmod a+x {{ site.ldak_mac }}
 ```
-Note that it might be necessary to grant permission to run the file using `chmod a+x {{ site.ldak_linux }}` (for Linux) or `chmod a+x {{ site.ldak_mac }}` (for Mac).
+
+</div>
+</div>
+
+LDAK can then be run by typing `./{{ site.ldak_linux }}` (or `./{{ site.ldak_mac }}` on a Mac), which should produce the LDAK welcome screen. To check that LDAK-KVIK works on your system, we suggest running the [quick start](/#quick-start).
+
+The latest executables are always listed on the [LDAK GitHub page](https://github.com/dougspeed/LDAK). The Linux executable is named `ldak7.XX.linux`, where XX increases each time the executable is updated; at the time of writing, the latest version is `{{ site.ldak_linux }}`.
+
+For first time users, **please note** that it might be helpful to sign up for the [LDAK mailing list](https://dougspeed.com/downloads/). This will only be used to inform about major updates to LDAK (which happens less than once a year).
+
+<!--{% include mail_form.html %}-->
 
 --- 
 

@@ -35,14 +35,13 @@
           {% include sidebar.html %}
           </div>
           <div class="d-none d-xl-block col-xl-2 td-toc d-print-none">
-              <div class="td-page-meta ml-2 pb-1 pt-2 mb-0">
+              <nav id="TableOfContents" aria-label="On this page">
+                <p class="toc-title">On this page</p>
+                <ul id="TOC"></ul>
+              </nav>
+              <div class="td-page-meta">
                   {% include editable.html %}
               </div>
-              <nav id="TableOfContents"><ul>
-              <li><ul id="TOC">
-                <!-- Links will be appended here-->
-              </ul></li>
-              </ul></nav>
           </div>
           <main class="col-12 col-md-9 col-xl-8 pl-md-5" role="main">
             <nav aria-label="breadcrumb" class="d-none d-md-block d-print-none">
@@ -52,16 +51,14 @@
                 {% if crumb != "index" %}
                   {% if forloop.last %}
                     <li class="breadcrumb-item active" aria-current="page">
-                      <a href="{{ site.url }}{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a>
+                      <a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a>
                     </li>
                   {% else %}
                     {% if page.url != "/docs/" %}
                       {% if site.version_params.versioning == true and crumb == currentpageversion or crumb == site.version_params.version_dir %}
                       <!-- Don't display the version number or directory in the breadcrumb -->
                       {% else %}
-                      <li class="breadcrumb-item">
-                        <a href="{{ site.url }}{{ site.baseurl }}{% assign crumb_limit = forloop.index | plus: 1 %}{% for crumb in crumbs limit: crumb_limit %}{{ crumb | append: '/' }}{% endfor %}">{% if crumb == "docs" %}Documentation{% else %}{{ crumb | replace:'-',' ' | remove:'.html' | capitalize }}{% endif %}</a>
-                      </li>
+                      {% if crumb == "docs" %}<li class="breadcrumb-item"><a href="{{ site.baseurl }}/docs/">Documentation</a></li>{% endif %}
                       {% endif %}
                     {% endif %}
                   {% endif %}

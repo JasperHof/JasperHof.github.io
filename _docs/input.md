@@ -2,9 +2,6 @@
 title: Input options
 description: Overview of genotype, phenotype and covariate formatting options in LDAK-KVIK
 ---
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
 <a id="gen"></a>
 
 # Data format
@@ -13,17 +10,16 @@ To run LDAK, you require genotypes and phenotypes, while it is common to also in
 
 ### Genotypes
 
-LDAK accepts genetic data in three formats, using one of the following arguments:
+LDAK-KVIK accepts genotypes in two formats, using one of the following arguments:
 
 | Argument |  Description |
 |--------------------|--------|
 | `--bfile`    | Binary PLINK (.bed) format, which accommodates hard-coded SNP genotypes. LDAK will then expect to find the files `<datastem>.bed`, `<datastem>.bim` and `<datastem>.fam`   |
-| `--bgen`    | Oxford (.bgen) format, which accommodates dosage values. Note that LDAK then also requires the corresponding sample file, specified using `--sample`.   |
-| `--sp`    | SP format, which requires data in a large matrix in text format. LDAK will then expect to find the files `<datastem>.sp`, `<datastem>.bim` and `<datastem>.fam`   |
+| `--bgen`    | Oxford (.bgen) format, which accommodates dosage values. Note that LDAK then also requires the corresponding sample file, specified using `--sample`. This format can be used in Steps 2 and 3, but not in Step 1   |
 
-To filter either samples or predictors, see [Data Filtering](/docs/input#filtering). LDAK is usually applied to SNP data, in which case all predictors take values between 0 and 2 (representing the count of the A1 allele). However, LDAK can also be applied to other datatypes; for this your data should be in either gen or SP format and you should use the option `--SNP-data NO`.
+To filter either samples or predictors, see [Data Filtering](/docs/input#filtering). LDAK-KVIK is applied to SNP data, in which case all predictors take values between 0 and 2 (representing the count of the A1 allele).
 
-Note that LDAK cannot read `pgen` or `vcf` files. To analyse these data with LDAK-KVIK, we recommend first converting the genotype data to binary PLINK format (e.g., using PLINK).
+Note that Step 1 of LDAK-KVIK requires binary PLINK format, and that LDAK cannot read `pgen` or `vcf` files. To analyse data in other formats, we recommend first converting the genotype data to binary PLINK format (e.g., using PLINK).
 
 <a id="pheno"></a>
 

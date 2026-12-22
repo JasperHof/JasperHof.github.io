@@ -2,9 +2,6 @@
 title: LDAK-KVIK options
 description: "Command-line options for each of the three LDAK-KVIK steps: elastic-net PRS, single-SNP association and gene-based analysis."
 ---
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
 
 # LDAK-KVIK options
 
@@ -15,9 +12,7 @@ Default parameters in LDAK-KVIK can be modified by adding options to the command
 | Argument |  Description |
 |--------------------|--------|
 |`--kvik-step1`    | Name of the output files of Step 1   |
-|`--bfile`   | Name of the .bed file to be analysed      |
-|`--bgen`   | Name of the .bgen file to be analysed      |
-|`--sample`   | Name of the .sample file corresponding to the .bgen file      |
+|`--bfile`   | Name of the .bed file to be analysed (note that Step 1 does not accept .bgen files)     |
 |`--pheno`   | Name of the phenotype file      |
 |`--covar`   | Name of the quantitative covariate file     |
 |`--covar-numbers`   | Specify a subset of covariates by number. For example, `--covar-numbers 1,2,4-6,8`     |

@@ -1,5 +1,5 @@
 ---
-title: Preparation
+title: "UKB-RAP: preparing your data"
 description: Preparing your data for using LDAK-KVIK on the UK Biobank Research Analysis Platform
 ---
 

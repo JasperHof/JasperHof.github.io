@@ -2,13 +2,24 @@
 title: Technical details
 description: Technical details of LDAK-KVIK
 ---
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
 
 # Technical details of LDAK-KVIK
 
 **LDAK-KVIK** has two steps when used for single-SNP association analysis, and three steps when used for both single-SNP and gene-based association analysis. Below, we summarise each step of the algorithm. For a complete description, we refer to the [LDAK-KVIK publication](https://www.nature.com/articles/s41588-025-02286-z).
+
+## Key innovations of LDAK-KVIK
+
+LDAK-KVIK never needs to store genotypes for more than 512 SNPs, and thus has **low memory demands**. LDAK-KVIK constructs PRS in Step 1 using a chunk-based variational Bayes solver that requires 5-20 times fewer updates than conventional variational Bayes solvers. This step is also used to efficiently compute a test statistic scaling factor.
+
+LDAK-KVIK increases statistical power, relative to existing MMAA tools, by using more **realistic models** for how SNP effect sizes vary across the genome (specifically, the dependency between SNP heritability and MAF). An **Elastic Net** prior distribution is used for SNP effect sizes (i.e., a mixture of a Gaussian and a Laplace distribution), whereas existing MMAA tools generally restrict to mixtures of Gaussian distributions.
+
+LDAK-KVIK includes a fast empirical algorithm for computing the **saddlepoint approximation** (SPA), which is used for controlling type 1 errors when testing binary traits with case:control imbalance. 
+
+LDAK-KVIK includes a novel **test for structure**, based on the average pairwise correlation between 512 SNPs randomly picked from the genome (the correlation is calculated after regressing out covariates). The outcome of this test determines how LDAK-KVIK calculates the test statistic scaling factor.
+
+In addition to testing SNPs individually for association with the phenotype, LDAK-KVIK can also perform **gene-based association analysis**. This is achieved by providing the results of the single-SNP analysis to our existing software LDAK-GBAT.
+
+## Overview of the algorithm
 
 **Please note**: It is not necessary to use the full genotype data in LDAK-KVIK Step 1. Instead, we recommend using a subset of SNPs to compute LOCO PRS and estimate $$\lambda$$, which substantially reduces run time with minimal impact on statistical performance. The [Recommendations](/docs/recommendations) page provides example code for reducing the number of SNPs used in Step 1. 
 
@@ -34,7 +45,7 @@ First we describe each operation in turn, then we explain some implementation de
 
 ---
 
-# Step 1
+## Step 1
 
 **Operation 1a - Test for structure.**
 
@@ -59,7 +70,7 @@ LDAK-KVIK computes the REML estimate of $$h^2$$ by iteratively solving equations
 When constructing Elastic Net PRS, LDAK-KVIK assumes a prior for SNP effect sizes:
 
 $$
-\gamma_j \sim p DE\left ( \left[\frac{2p}{(1-F)\hat h^2_j} \right ]^{0.5} \right ) + (1-p)N\left(0,\frac{F\hat h^2_j}{1-p}\right )~~~~ \mbox{and} ~~~~ e\sim N(0,1-\hat h^2).
+\gamma_j \sim p DE\left ( \left[\frac{2p}{(1-F)\hat h^2_j} \right ]^{0.5} \right ) + (1-p)N\left(0,\frac{F\hat h^2_j}{1-p}\right )~~~~ \text{and} ~~~~ e\sim N(0,1-\hat h^2).
 $$
 
 The parameter $$p$$ determines the contribution of the lasso component, while the parameter $$F$$ determines the expected contribution to variance from the ridge regression component. Note that this prior distribution is constructed so that $$E[h^2_j]=\hat h^2_j$$ (i.e., the expected per-SNP heritabilities match their estimates from Operation 1c).
@@ -76,7 +87,7 @@ If operation 1a determines there is low structure, LDAK-KVIK sets $$\lambda=1$$.
 
 ---
 
-# Step 2
+## Step 2
 
 **Operation 2a - Calculate uncalibrated test statistics.** 
 
@@ -86,7 +97,7 @@ $$\hat \beta_j = \frac{X^T_j (Y-P_c)}{X^T_jX_j},$$
 
 with estimated variance 
 
-$$Var(\hat \beta_j) = \frac{\hat s^2}{X^T_jX_j} ~~~~ \mbox{where} ~~~~ \hat s^2= \frac{(Y-P_c)^T(Y-P_c)}{n-q},$$
+$$Var(\hat \beta_j) = \frac{\hat s^2}{X^T_jX_j} ~~~~ \text{where} ~~~~ \hat s^2= \frac{(Y-P_c)^T(Y-P_c)}{n-q},$$
 
 and the corresponding $$\chi^2(1)$$ test statistic is 
 
@@ -100,7 +111,7 @@ LDAK-KVIK reports three values for each SNP: an effect size estimate $$\epsilon_
 
 ---
 
-# Step 3
+## Step 3
 
 **Operation 3a - Run LDAK-GBAT using the results from single-SNP association analysis.** 
 

@@ -1,4 +1,4 @@
-/* Additions for www.ldak-kvik.com: copy buttons on code blocks, Linux / Mac tabs */
+/* Additions for www.ldak-kvik.com: copy buttons on code blocks, Linux / Mac tabs, phone menu */
 
 /* ---- Copy button ---- */
 .code-wrap {
@@ -108,4 +108,198 @@
   display: block;
   font-weight: bold;
   margin: 0.5rem 0 0.25rem 0;
+}
+
+/* ---- Left menu ---- */
+/* Button that opens the menu on phones (hidden on larger screens) */
+.menu-toggle {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+  color: #30638e;
+  background-color: #f8f9fa;
+  border: 0;
+  border-bottom: 1px solid #dee2e6;
+  cursor: pointer;
+}
+/* Group headings that are not links */
+.menu-heading {
+  display: block;
+  cursor: default;
+}
+
+/* ---- Right-hand column: contents of the current page ---- */
+.td-toc {
+  border-left: 0;
+  padding-top: 1.5rem;
+}
+.td-toc .toc-title {
+  margin: 0 0 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6c757d;
+}
+.td-toc #TOC {
+  margin: 0 0 1.75rem 0;
+  padding: 0;
+  border-left: 2px solid #dee2e6;
+}
+.td-toc #TOC li {
+  margin: 0;
+}
+.td-toc #TOC a {
+  display: block;
+  margin-left: -2px;
+  padding: 3px 0 3px 0.75rem;
+  font-size: 0.9rem;
+  font-weight: normal;
+  line-height: 1.35;
+  color: #6c757d;
+  border-left: 2px solid transparent;
+}
+.td-toc #TOC li.toc-sub a {
+  padding-left: 1.5rem;
+}
+.td-toc #TOC a:hover {
+  color: #30638e;
+  text-decoration: none;
+}
+.td-toc #TOC a.is-current {
+  color: #30638e;
+  border-left-color: #30638e;
+}
+.td-toc .td-page-meta a {
+  margin-left: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: normal;
+}
+
+/* ---- Maths (KaTeX): match the size of the surrounding text ---- */
+.katex {
+  font-size: 1.05em;
+}
+
+/* ---- Code blocks: slightly smaller text, so that typical command lines fit on one line ---- */
+.td-content .highlight {
+  padding: 0.75rem;
+}
+.td-content .highlight pre {
+  font-size: 13px;
+}
+
+/* ---- Page width: text, code, tables and figures share one right-hand edge ---- */
+.td-content > pre,
+.td-content > .highlight,
+.td-content > .lead,
+.td-content > h1,
+.td-content > h2,
+.td-content > ul,
+.td-content > ol,
+.td-content > p,
+.td-content > blockquote,
+.td-content > dl dd,
+.td-content .footnotes,
+.td-content > .alert {
+  max-width: none;
+}
+@media (min-width: 768px) {
+  .td-content {
+    max-width: 49rem;
+  }
+}
+
+/* ---- Headings: page title, then clearly smaller section and sub-section headings ---- */
+.td-content h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+.td-content h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #e3e6ea;
+}
+.td-content > h2:not(:first-child) {
+  margin-top: 2.5rem;
+}
+.td-content h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+}
+
+/* ---- Left menu: slightly tighter, so that the whole menu fits on a laptop screen ---- */
+.td-sidebar-nav {
+  font-size: 0.9rem;
+}
+.td-sidebar-nav .td-sidebar-link {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+@media (min-width: 768px) {
+  .td-sidebar-nav {
+    max-height: calc(100vh - 5.5rem);
+  }
+}
+
+/* ---- Home page: opening paragraph and buttons ---- */
+.td-content .home-lead {
+  font-size: 1.05rem;
+}
+.td-content .home-actions {
+  margin: 1.25rem 0 1rem;
+}
+.home-btn {
+  display: inline-block;
+  margin: 0 0.6rem 0.5rem 0;
+  padding: 0.45rem 1rem;
+  border: 1px solid #30638e;
+  border-radius: 4px;
+  color: #30638e;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.home-btn:hover,
+.home-btn:focus {
+  background: #eaf1f7;
+  color: #30638e;
+  text-decoration: none;
+}
+.home-btn--main {
+  background: #30638e;
+  color: #fff;
+}
+.home-btn--main:hover,
+.home-btn--main:focus {
+  background: #274f72;
+  color: #fff;
+}
+
+/* ---- Links to a section: keep the heading visible below the fixed top bar ---- */
+.td-content [id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---- Long formulas scroll within themselves on a phone, instead of widening the page ---- */
+.td-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* ---- Long web addresses wrap on a phone, instead of widening the page ---- */
+.td-content {
+  overflow-wrap: break-word;
+}
+
+/* ---- Embedded videos shrink to fit a phone screen ---- */
+.td-content iframe {
+  max-width: 100%;
 }

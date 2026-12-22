@@ -1,9 +1,11 @@
 - title: "Getting started"
   url: docs
   links:
+    - title: "Quick start"
+      url: "#quick-start"
     - title: "Download LDAK"
       url: "docs/downloads"
-    - title: Data format
+    - title: "Data format"
       url: "docs/input"
       children:
         - title: "Genotypes"
@@ -17,65 +19,74 @@
         - title: "Data filtering"
           url: "docs/input#filtering"
 
-- title: "Example code"
-  url: "docs/example" 
-  children:
-    - title: "Running LDAK-KVIK"
-      url: "example#Running-LDAK-KVIK"
-
-- title: "LDAK-KVIK steps" 
-  url: "docs/assoc/singlesnp"
+- title: "Running LDAK-KVIK"
   links:
-    - title: "Step 1"
-      url: "docs/assoc/singlesnp#step-1"
-    - title: "Step 2"
-      url: "docs/assoc/singlesnp#step-2"
-    - title: "Step 3"
-      url: "docs/assoc/singlesnp#step-3"
+    - title: "LDAK-KVIK steps"
+      url: "docs/assoc/singlesnp"
+      children:
+        - title: "Step 1"
+          url: "docs/assoc/singlesnp#step-1"
+        - title: "Step 2"
+          url: "docs/assoc/singlesnp#step-2"
+        - title: "Step 3"
+          url: "docs/assoc/singlesnp#step-3"
+        - title: "Worked example"
+          url: "docs/assoc/singlesnp#example"
+    - title: "Options"
+      url: "docs/options"
+      children:
+        - title: "Step 1"
+          url: "docs/options#step-1"
+        - title: "Step 2"
+          url: "docs/options#step-2"
+        - title: "Step 3"
+          url: "docs/options#step-3"
+    - title: "Output"
+      url: "docs/output"
+      children:
+        - title: "Step 1"
+          url: "docs/output#step-1"
+        - title: "Step 2"
+          url: "docs/output#step-2"
+        - title: "Step 3"
+          url: "docs/output#step-3"
+    - title: "Recommendations"
+      url: "docs/recommendations"
+      children:
+        - title: "Imputed data"
+          url: "docs/recommendations#analysing-imputed-data"
+        - title: "Genotype data format"
+          url: "docs/recommendations#genotype-data-format"
+        - title: "Parallelisation"
+          url: "docs/recommendations#parallelisation"
+        - title: "Multiple phenotypes"
+          url: "docs/recommendations#analysing-multiple-phenotypes"
+        - title: "Small sample sizes"
+          url: "docs/recommendations#analysing-small-sample-sizes"
 
-- title: "LDAK-KVIK options" 
-  url: "docs/options"
+- title: "Methods"
   links:
-    - title: "Step 1"
-      url: "docs/options#step-1"
-    - title: "Step 2"
-      url: "docs/options#step-2"
-    - title: "Step 3"
-      url: "docs/options#step-3"
+    - title: "Technical details"
+      url: "docs/technical"
+    - title: "Saddlepoint approximation"
+      url: "docs/assoc/spa"
+    - title: "Gene-based analysis"
+      url: "docs/assoc/gene"
+    - title: "Performance"
+      url: "docs/performance"
 
-- title: LDAK-KVIK output
-  url: "docs/output"
+- title: "Tutorials and resources"
   links:
-    - title: "Step 1"
-      url: "docs/output#step-1" 
-    - title: "Step 2"
-      url: "docs/output#step-2" 
-    - title: "Step 3"
-      url: "docs/output#step-3" 
+    - title: "UKB-RAP: preparing data"
+      url: "docs/ukbrap/preparation"
+    - title: "UKB-RAP: running LDAK-KVIK"
+      url: "docs/ukbrap/ldak-kvik"
+    - title: "UKB-RAP: recommendations"
+      url: "docs/ukbrap/recommendations"
+    - title: "Summary statistics"
+      url: "summaries/"
+    - title: "StratGWAS"
+      url: "docs/stratgwas"
 
-- title: Recommendations
-  url: "docs/recommendations"
-  links:
-    - title: "Imputed data"
-      url: "docs/recommendations#analysing-imputed-data" 
-    - title: "Genotype data format"
-      url: "docs/recommendations#genotype-data-format"
-    - title: "Parallelisation"
-      url: "docs/recommendations#parallelisation" 
-    - title: "Analysing multiple phenotypes"
-      url: "docs/recommendations#analysing-multiple-phenotypes"
-    - title: "Analysing small sample sizes"
-      url: "docs/recommendations#analysing-small-sample-sizes"
-
-- title: StratGWAS
-  url: "docs/stratgwas"
-  links:
-    - title: "Running with LDAK-KVIK"
-      url: "docs/stratgwas#running"
-    - title: "Example: age at onset"
-      url: "docs/stratgwas#age"
-    - title: "Considerations"
-      url: "docs/stratgwas#considerations"
-
-- title: LDAK webpage
+- title: "LDAK webpage"
   external_url: https://www.ldak.org

@@ -5,6 +5,7 @@
         copy_download_command  (a wget / curl / docker / conda line that obtains LDAK)
         copy_citation          (the BibTeX entry)
         copy_command           (any other code block)
+   4. The button that opens the left menu on phones
 */
 (function () {
   'use strict';
@@ -135,7 +136,19 @@
     showOS(saved === 'mac' ? 'mac' : 'linux');
   }
 
+  /* Button that opens and closes the left menu on phones */
+  function setupMenu() {
+    var button = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('td-section-nav');
+    if (!button || !nav) { return; }
+    button.addEventListener('click', function () {
+      var open = nav.classList.toggle('show');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
   function init() {
+    setupMenu();
     setupTabs();
     addCopyButtons();
     trackManualCopies();
