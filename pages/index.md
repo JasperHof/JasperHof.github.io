@@ -68,14 +68,16 @@ chmod a+x {{ site.ldak_mac }}
 
 Step 1 computes polygenic scores using an elastic net model, then Step 2 performs single-SNP association analysis, using the polygenic scores as offsets. The results are saved in `kvik.step2.assoc` (see [LDAK-KVIK output](/docs/output)).
 
-To compare LDAK-KVIK with classical linear regression, run the following commands (the last two count the number of genome-wide significant SNPs from each method). For this dataset, LDAK-KVIK typically finds about twice as many significant SNPs as linear regression (the exact numbers vary, because the data are simulated at random).
+To compare LDAK-KVIK with classical linear regression, run the following commands, which also print the number of genome-wide significant SNPs from each method. For this dataset, LDAK-KVIK typically finds about twice as many significant SNPs as linear regression (the exact numbers vary, because the data are simulated at random).
 
 <div class="os-tabs">
 <div class="os-tabs__panel is-active" data-os="linux" data-label="Linux" markdown="1">
 
 ```
 ./{{ site.ldak_linux }} --linear linear --bfile data --pheno pheno.pheno --covar data.covar
+echo "Number of significant SNPs from LDAK-KVIK:"
 awk 'NR>1 && $7<5e-8' kvik.step2.assoc | wc -l
+echo "Number of significant SNPs from linear regression:"
 awk 'NR>1 && $7<5e-8' linear.assoc | wc -l
 ```
 
@@ -84,7 +86,9 @@ awk 'NR>1 && $7<5e-8' linear.assoc | wc -l
 
 ```
 ./{{ site.ldak_mac }} --linear linear --bfile data --pheno pheno.pheno --covar data.covar
+echo "Number of significant SNPs from LDAK-KVIK:"
 awk 'NR>1 && $7<5e-8' kvik.step2.assoc | wc -l
+echo "Number of significant SNPs from linear regression:"
 awk 'NR>1 && $7<5e-8' linear.assoc | wc -l
 ```
 
