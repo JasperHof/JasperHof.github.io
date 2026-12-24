@@ -1,5 +1,6 @@
 ---
-title: Output
+title: "LDAK-KVIK output files"
+short_title: "Output"
 description: "Description of the LDAK-KVIK output files, including single-SNP association results (.assoc) and gene-based results."
 ---
 

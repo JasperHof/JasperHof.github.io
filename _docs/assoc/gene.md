@@ -1,6 +1,7 @@
 ---
-title: Gene-based testing
-description: Gene-based association analysis for genome-wide association studies
+title: "Gene-based association analysis with LDAK-KVIK"
+short_title: "Gene-based testing"
+description: "LDAK-KVIK performs gene-based association analysis using the results from single-SNP analysis, adding less than 5% to the run time."
 ---
 
 # Gene-based association analysis

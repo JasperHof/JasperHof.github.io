@@ -1,5 +1,6 @@
 ---
-title: Saddlepoint approximation
+title: "Saddlepoint approximation for binary and skewed quantitative traits"
+short_title: "Saddlepoint approximation"
 description: "LDAK-KVIK uses a saddlepoint approximation to avoid false positives when analysing binary traits with few cases, or quantitative traits with skewed distributions."
 ---
 

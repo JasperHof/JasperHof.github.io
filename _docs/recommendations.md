@@ -1,5 +1,6 @@
 ---
-title: Recommendations
+title: "Recommendations for running LDAK-KVIK"
+short_title: "Recommendations"
 description: "Recommendations for running LDAK-KVIK mixed-model GWAS, including imputed data, binary traits and computational settings."
 ---
 

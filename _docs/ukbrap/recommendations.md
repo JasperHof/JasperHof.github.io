@@ -1,5 +1,6 @@
 ---
-title: "UKB-RAP: recommendations"
+title: "Recommendations for LDAK-KVIK on the UK Biobank Research Analysis Platform (UKB-RAP)"
+short_title: "UKB-RAP: recommendations"
 description: Recommendations for using LDAK-KVIK on the UK Biobank Research Analysis Platform
 ---
 

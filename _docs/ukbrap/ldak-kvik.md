@@ -1,6 +1,7 @@
 ---
-title: "UKB-RAP: running LDAK-KVIK"
-description: Running LDAK-KVIK on the UK Biobank Research Analysis Platform
+title: "Running LDAK-KVIK on the UK Biobank Research Analysis Platform (UKB-RAP)"
+short_title: "UKB-RAP: running LDAK-KVIK"
+description: "How to run mixed-model association analysis (GWAS) using LDAK-KVIK on the UK Biobank Research Analysis Platform (UKB-RAP)"
 ---
 
 This page is part of our tutorial for using **LDAK-KVIK** on the UK Biobank Research Analysis Platform (UKB-RAP). For an introduction to the tutorial (including a video), see [Preparing your data](/docs/ukbrap/preparation).

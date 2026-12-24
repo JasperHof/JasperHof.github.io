@@ -1,5 +1,6 @@
 ---
-title: LDAK-KVIK steps
+title: "How to run LDAK-KVIK: the three steps"
+short_title: "LDAK-KVIK steps"
 description: "How to run LDAK-KVIK: Step 1 constructs polygenic scores using an elastic net, Step 2 performs single-SNP association analysis, and Step 3 performs gene-based analysis."
 ---
 

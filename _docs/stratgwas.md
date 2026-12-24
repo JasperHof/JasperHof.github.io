@@ -1,5 +1,6 @@
 ---
-title: StratGWAS
+title: "StratGWAS: using secondary phenotypes to increase the power of disease GWAS"
+short_title: "StratGWAS"
 description: "StratGWAS uses secondary phenotypes such as age at onset to construct a more powerful phenotype for disease GWAS, which can then be analysed using LDAK-KVIK."
 ---
 

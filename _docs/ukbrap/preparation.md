@@ -1,6 +1,7 @@
 ---
-title: "UKB-RAP: preparing your data"
-description: Preparing your data for using LDAK-KVIK on the UK Biobank Research Analysis Platform
+title: "Preparing data for LDAK-KVIK on the UK Biobank Research Analysis Platform (UKB-RAP)"
+short_title: "UKB-RAP: preparing your data"
+description: "How to prepare UK Biobank data on the Research Analysis Platform (UKB-RAP) for mixed-model association analysis using LDAK-KVIK"
 ---
 
 These web pages include a tutorial for using **LDAK-KVIK** on the UK Biobank Research Analysis Platform (UKB-RAP). We include a guide for preparing your data, example commands for running LDAK-KVIK, and recommendations for efficient use of the UKB-RAP. The recommendations listed on these pages also apply to other cloud-based computing facilities. Note that several of the recommendations listed here have also been described [elsewhere](https://github.com/dnanexus/UKB_RAP/tree/main/GWAS).

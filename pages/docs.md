@@ -1,6 +1,7 @@
 ---
 layout: page
-title: Getting started
+title: "Getting started with LDAK-KVIK"
+short_title: "Getting started"
 description: "How to get started with LDAK-KVIK: download LDAK, prepare your data, run the three steps and read the output."
 permalink: /docs/
 ---

@@ -1,5 +1,6 @@
 ---
-title: Performance
+title: "LDAK-KVIK compared with BOLT-LMM, REGENIE and fastGWA"
+short_title: "Performance"
 description: "Power, type 1 error, run time and memory of LDAK-KVIK compared with REGENIE, BOLT-LMM, fastGWA and GCTA-LOCO in UK Biobank and simulations."
 ---
 

@@ -1,5 +1,6 @@
 ---
-title: Input options
+title: "Data format: genotypes, phenotypes and covariates"
+short_title: "Data format"
 description: Overview of genotype, phenotype and covariate formatting options in LDAK-KVIK
 ---
 <a id="gen"></a>

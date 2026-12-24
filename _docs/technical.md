@@ -1,6 +1,7 @@
 ---
-title: Technical details
-description: Technical details of LDAK-KVIK
+title: "How LDAK-KVIK works: technical details"
+short_title: "Technical details"
+description: "How LDAK-KVIK works: an elastic net prior with MAF-dependent SNP heritabilities, a chunk-based variational Bayes solver, a test for structure and a saddlepoint approximation."
 ---
 
 # Technical details of LDAK-KVIK

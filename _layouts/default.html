@@ -51,7 +51,7 @@
                 {% if crumb != "index" %}
                   {% if forloop.last %}
                     <li class="breadcrumb-item active" aria-current="page">
-                      <a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a>
+                      <a href="{{ site.baseurl }}{{ page.url }}">{{ page.short_title | default: page.title }}</a>
                     </li>
                   {% else %}
                     {% if page.url != "/docs/" %}

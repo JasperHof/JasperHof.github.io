@@ -1,7 +1,8 @@
 ---
-title: Summary statistics
+title: "GWAS summary statistics for 62 UK Biobank traits"
+short_title: "Summary statistics"
 permalink: /summaries/
-description: LDAK-KVIK results for 62 quantitative traits from the UK Biobank
+description: "GWAS summary statistics from LDAK-KVIK for 62 quantitative traits from the UK Biobank"
 ---
 
 # Summary statistics from LDAK-KVIK
